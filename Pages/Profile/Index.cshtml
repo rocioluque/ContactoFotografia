@@ -1,0 +1,80 @@
+@page
+@model ContactoFotografia.Pages.Profile.IndexModel
+@{
+	ViewData["Title"] = "Perfil";
+}
+
+<h2 class="text-teal-700">Tu perfil</h2>
+<div class="mb-4 p-3 bg-teal-50 rounded">
+	<p><strong>Nombre:</strong> @Model.UserEntity?.FirstName @Model.UserEntity?.LastName</p>
+	<p><strong>Email:</strong> @User.Identity?.Name</p>
+</div>
+
+<h4>Categorías/Equipos/Número</h4>
+<form method="post" asp-page-handler="Add" class="row g-3 mb-4">
+	<div class="col-md-4">
+		<label class="form-label">Categoría</label>
+		<input asp-for="CategoryName" class="form-control" placeholder="Ej: Sub-14" />
+	</div>
+	<div class="col-md-3">
+		<label class="form-label">Equipo</label>
+		<select asp-for="TeamId" class="form-select">
+			@foreach (var t in Model.Teams)
+			{
+				<option value="@t.Id">@t.Name</option>
+			}
+		</select>
+	</div>
+	<div class="col-md-2">
+		<label class="form-label">N° Camiseta</label>
+		<input asp-for="JerseyNumber" type="number" class="form-control" />
+	</div>
+	<div class="col-md-3 d-flex align-items-end">
+		<button class="btn btn-teal w-100">Agregar</button>
+	</div>
+</form>
+
+@if (!Model.Profiles.Any())
+{
+	<div class="alert alert-info">Aún no cargaste perfiles de jugador.</div>
+}
+else
+{
+	<table class="table">
+		<thead>
+			<tr>
+				<th>Categoría</th>
+				<th>Equipo</th>
+				<th>Número</th>
+				<th></th>
+			</tr>
+		</thead>
+		<tbody>
+			@foreach (var p in Model.Profiles)
+			{
+				<tr>
+					<td>@p.CategoryName</td>
+					<td>@p.Team?.Name</td>
+					<td>@p.JerseyNumber</td>
+					<td>
+						<form method="post" asp-page-handler="Remove">
+							<input type="hidden" name="id" value="@p.Id" />
+							<button class="btn btn-outline-teal">Quitar</button>
+						</form>
+					</td>
+				</tr>
+			}
+		</tbody>
+	</table>
+}
+
+<style>
+	:root { --teal:#11b8b2; --teal-dark:#0e8e89; }
+	.text-teal-700 { color: var(--teal-dark); }
+	.bg-teal-50 { background: #e6fbfa; }
+	.btn-teal { background: var(--teal); color: #fff; border: none; }
+	.btn-teal:hover { background: var(--teal-dark); }
+	.btn-outline-teal { color: var(--teal-dark); border:1px solid var(--teal); }
+	.btn-outline-teal:hover { color:#fff; background:var(--teal-dark); }
+</style>
+

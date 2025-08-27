@@ -1,0 +1,82 @@
+@page
+@model ContactoFotografia.Pages.Photos.IndexModel
+@{
+	ViewData["Title"] = "Fotos";
+}
+
+<h2 class="text-teal-700">Fotos del torneo</h2>
+
+<form method="get" class="mb-4 p-3 bg-teal-50 rounded">
+	<div class="row g-3 align-items-end">
+		<div class="col-md-3">
+			<label class="form-label">Categoría</label>
+			<select name="CategoryId" class="form-select">
+				<option value="">Todas</option>
+				@foreach (var c in Model.Categories)
+				{
+					<option value="@c.Id" selected="@(Model.CategoryId==c.Id)">@c.Name</option>
+				}
+			</select>
+		</div>
+		<div class="col-md-3">
+			<label class="form-label">Equipo</label>
+			<select name="TeamId" class="form-select">
+				<option value="">Todos</option>
+				@foreach (var t in Model.Teams)
+				{
+					<option value="@t.Id" selected="@(Model.TeamId==t.Id)">@t.Name</option>
+				}
+			</select>
+		</div>
+		<div class="col-md-2">
+			<label class="form-label">Desde</label>
+			<input type="date" name="FromDate" value="@Model.FromDate?.ToString("yyyy-MM-dd")" class="form-control" />
+		</div>
+		<div class="col-md-2">
+			<label class="form-label">Hasta</label>
+			<input type="date" name="ToDate" value="@Model.ToDate?.ToString("yyyy-MM-dd")" class="form-control" />
+		</div>
+		<div class="col-md-2">
+			<button type="submit" class="btn btn-teal w-100">Buscar</button>
+		</div>
+	</div>
+</form>
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+	@foreach (var p in Model.Photos)
+	{
+		<div class="col">
+			<div class="card h-100 border-teal">
+				<img src="@p.FilePath" class="card-img-top" alt="@p.Caption" />
+				<div class="card-body">
+					<h5 class="card-title">@p.Caption</h5>
+					<p class="card-text">
+						<strong>Fecha:</strong> @p.TakenAt.ToString("dd/MM/yyyy")<br/>
+						<strong>Categoria:</strong> @p.Category?.Name<br/>
+						<strong>Equipo:</strong> @p.Team?.Name
+					</p>
+					<div class="d-flex justify-content-between align-items-center">
+						<span class="price">$@p.Price</span>
+						<form method="post" asp-page="/Cart/Add" asp-route-photoId="@p.Id">
+							<button class="btn btn-outline-teal">Agregar</button>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	}
+</div>
+
+<style>
+	:root { --teal:#11b8b2; --teal-dark:#0e8e89; }
+	.bg-teal { background: var(--teal); }
+	.text-teal-700 { color: var(--teal-dark); }
+	.bg-teal-50 { background: #e6fbfa; }
+	.border-teal { border: 1px solid var(--teal); }
+	.btn-teal { background: var(--teal); color: #fff; border: none; }
+	.btn-teal:hover { background: var(--teal-dark); }
+	.btn-outline-teal { color: var(--teal-dark); border:1px solid var(--teal); }
+	.btn-outline-teal:hover { color:#fff; background:var(--teal-dark); }
+	.price { color: var(--teal-dark); font-weight:600; }
+</style>
+

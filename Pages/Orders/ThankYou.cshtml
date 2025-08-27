@@ -1,0 +1,19 @@
+@page "{id:int}"
+@model Microsoft.AspNetCore.Mvc.RazorPages.PageModel
+@{
+	ViewData["Title"] = "Gracias";
+}
+<div class="p-5 text-center bg-teal-50 rounded">
+	<h2 class="text-teal-700">¡Gracias por tu pedido!</h2>
+	<p>Tu número de pedido es: <strong>@RouteData.Values["id"]</strong></p>
+    <a asp-page="/Photos/Index" class="btn btn-teal">Seguir mirando fotos</a>
+</div>
+
+<style>
+	:root { --teal:#11b8b2; --teal-dark:#0e8e89; }
+	.bg-teal-50 { background: #e6fbfa; }
+	.text-teal-700 { color: var(--teal-dark); }
+	.btn-teal { background: var(--teal); color: #fff; border: none; }
+	.btn-teal:hover { background: var(--teal-dark); }
+</style>
+
