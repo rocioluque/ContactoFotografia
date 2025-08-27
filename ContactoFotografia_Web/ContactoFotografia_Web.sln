@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.36324.18
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{F184B08F-C81C-45F6-A57F-5ABD9991F28F}") = "ContactoFotografia_AD", "..\ContactoFotografia_AD\ContactoFotografia_AD.vbproj", "{AE950F26-1638-4205-809B-511411BACF63}"
+EndProject
+Project("{F184B08F-C81C-45F6-A57F-5ABD9991F28F}") = "ContactoFotografia_Web", "ContactoFotografia_Web\ContactoFotografia_Web.vbproj", "{CD8E53D2-B177-494B-AE08-1CEEF98E43D7}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{AE950F26-1638-4205-809B-511411BACF63}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AE950F26-1638-4205-809B-511411BACF63}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AE950F26-1638-4205-809B-511411BACF63}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AE950F26-1638-4205-809B-511411BACF63}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CD8E53D2-B177-494B-AE08-1CEEF98E43D7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CD8E53D2-B177-494B-AE08-1CEEF98E43D7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CD8E53D2-B177-494B-AE08-1CEEF98E43D7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CD8E53D2-B177-494B-AE08-1CEEF98E43D7}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {902DDA0C-945C-4B9A-A8D2-C3A446842337}
+	EndGlobalSection
+EndGlobal
